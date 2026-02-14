@@ -10,13 +10,17 @@ class PublisheStatus(models.TextChoices):
     DRAFT = 'draft', 'Draft'
     COMING_SOON = 'soon', 'Coming Soon'
 
+def handle_upload(instance, filename):
+    return f'{filename}'
+
+
 # Create your models here.
 class Course(models.Model):
     title = models.CharField(max_length=120)
     description = models.TextField(blank=True, null=True)
-    #image = models.ImageField(upload_to='course_images/')
-    access = models.CharField(max_length=10, choices=AccessRequirement.choices, default=AccessRequirement.ANYONE)
-    status = models.CharField(max_length=10, choices=PublisheStatus.choices, default=PublisheStatus.DRAFT)
+    image = models.ImageField(upload_to=handle_upload, blank=True, null=True)
+    access = models.CharField(max_length=20, choices=AccessRequirement.choices, default=AccessRequirement.EMAIL_REQUIRED)
+    status = models.CharField(max_length=20, choices=PublisheStatus.choices, default=PublisheStatus.DRAFT)
 
     @property
     def is_published(self):
