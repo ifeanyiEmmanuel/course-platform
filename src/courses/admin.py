@@ -1,10 +1,18 @@
 from cloudinary import CloudinaryImage
 from django.contrib import admin
-from .models import Course
+from .models import Course, Lesson
 from django.utils.html import format_html
 # Register your models here.
 
+class LessonInline(admin.StackedInline):
+    model = Lesson
+    extra = 0
+    #fields = ['title', 'status', 'can_preview']
+    readonly_fields = ['updated']    
+
+
 class CourseAdmin(admin.ModelAdmin):
+    inlines = [LessonInline]
     list_display = ['title', 'access', 'status']
     list_filter = ['access', 'status']
     fields = ['title', 'description', 'access', 'status', 'image', 'display_image']
